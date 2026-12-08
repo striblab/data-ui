@@ -174,5 +174,8 @@ USE_TZ = True
 STATIC_URL = env("STATIC_URL")
 STATIC_ROOT = env("STATIC_ROOT")
 WHITENOISE_STATIC_PREFIX = "/static/"
+# Serve static files straight from the installed apps, so DEBUG can stay off
+# without a collectstatic step before each deploy (static-assets/ isn't in git).
+WHITENOISE_USE_FINDERS = True
 
 INTERNAL_IPS = ["127.0.0.1"]
