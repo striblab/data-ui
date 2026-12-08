@@ -76,9 +76,14 @@ The app is deployed "serverless" style to AWS Lambda using the
 
 ### Settings
 
-See settings above. Env variables need to be set in the configuration
-tab of the Lambda function. Additionally, settings specific to the Lambda
-functions can be found in `zappa_settings.json`.
+See settings above. On Lambda, the three secrets (`SECRET_KEY`,
+`DEFAULT_DB_URI`, `DATADROP_BUSINESS_DB_URI`) come from SSM Parameter Store
+under `/data-ui/` (SecureStrings, shared by every stage); `settings.py`
+loads them at startup, and the role's permission comes from
+`extra_permissions` in `zappa_settings.json`. The other settings
+(`ALLOWED_HOSTS`, `DEBUG`, `STATIC_ROOT`, `STATIC_URL`) are environment
+variables set in the configuration tab of the Lambda function. Local runs
+never read Parameter Store.
 
 ### Deploy
 

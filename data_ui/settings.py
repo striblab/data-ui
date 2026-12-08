@@ -31,6 +31,28 @@ env = environ.Env(
 )
 environ.Env.read_env(os.path.join(BASE_DIR, ".env"))
 
+# On Lambda, secrets come from SSM Parameter Store under /data-ui/
+# (SecureStrings, shared by every stage); anything already set in the
+# environment wins. Local runs never read them, so they keep the defaults
+# above (SQLite) or your .env.
+SSM_REGION = "us-east-2"
+SSM_PREFIX = "/data-ui/"
+SSM_SECRETS = ("SECRET_KEY", "DEFAULT_DB_URI", "DATADROP_BUSINESS_DB_URI")
+if os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+    _missing = [name for name in SSM_SECRETS if not os.environ.get(name)]
+    if _missing:
+        import boto3  # provided by the Lambda runtime; excluded from the package
+
+        _response = boto3.client("ssm", region_name=SSM_REGION).get_parameters(
+            Names=[SSM_PREFIX + name for name in _missing], WithDecryption=True
+        )
+        if _response["InvalidParameters"]:
+            raise RuntimeError(
+                f"Missing SSM parameters: {_response['InvalidParameters']}"
+            )
+        for _param in _response["Parameters"]:
+            os.environ[_param["Name"].removeprefix(SSM_PREFIX)] = _param["Value"]
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/2.0/howto/deployment/checklist/
 

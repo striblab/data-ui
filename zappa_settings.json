@@ -8,6 +8,14 @@
     "s3_bucket": "zappa-ya4h3td31",
     "memory_size": 1024,
     "timeout_seconds": 300,
+    "extra_permissions": [
+      {
+        "Effect": "Allow",
+        "Action": ["ssm:GetParameters"],
+        "Resource": "arn:aws:ssm:us-east-2:867305155494:parameter/data-ui/*"
+      }
+    ],
+    "num_retained_versions": 3,
     "keep_warm": false,
     "aws_region": "us-east-2"
   },
@@ -20,6 +28,14 @@
     "s3_bucket": "zappa-ya4h3td31",
     "memory_size": 1024,
     "timeout_seconds": 300,
+    "extra_permissions": [
+      {
+        "Effect": "Allow",
+        "Action": ["ssm:GetParameters"],
+        "Resource": "arn:aws:ssm:us-east-2:867305155494:parameter/data-ui/*"
+      }
+    ],
+    "num_retained_versions": 3,
     "aws_region": "us-east-2"
   }
 }
