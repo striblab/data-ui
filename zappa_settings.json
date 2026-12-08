@@ -16,6 +16,10 @@
       }
     ],
     "num_retained_versions": 3,
+    "vpc_config": {
+      "SubnetIds": ["subnet-0d8d2b77"],
+      "SecurityGroupIds": ["sg-e8dc3382"]
+    },
     "keep_warm": false,
     "aws_region": "us-east-2"
   },
@@ -36,6 +40,10 @@
       }
     ],
     "num_retained_versions": 3,
+    "vpc_config": {
+      "SubnetIds": ["subnet-0d8d2b77"],
+      "SecurityGroupIds": ["sg-e8dc3382"]
+    },
     "aws_region": "us-east-2"
   }
 }
